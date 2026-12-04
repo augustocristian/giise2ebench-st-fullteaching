@@ -183,6 +183,46 @@ upstream RETORCH pipeline.
 [Dependabot](.github/dependabot.yml) updates the dependencies of the Cypress, Playwright and Puppeteer suites (and of the
 Puppeteer bridge) weekly.
 
+## Cite us
+
+### E2E benchmark
+
+If you use this benchmark, please cite it as below (the same metadata is in [`CITATION.cff`](CITATION.cff)):
+
+> Augusto, C., et al. (TODO: year). *TODO: article title*. TODO: journal, TODO: volume(TODO: issue), TODO: pages. https://doi.org/TODO
+
+```bibtex
+@article{TODO_AugustoE2EBenchmark,
+  author  = {Augusto, Cristian and TODO},
+  title   = {TODO},
+  journal = {TODO},
+  year    = {TODO},
+  volume  = {TODO},
+  number  = {TODO},
+  pages   = {TODO},
+  doi     = {TODO}
+}
+```
+
+> TODO: placeholder until the article is published; replace every `TODO` field (authors, title, venue, year, DOI).
+
+### System under test (FullTeaching)
+
+The SUT does not ship a `CITATION.cff` (the `sut/` folder is fetched on demand from [retorch-st-fullteaching](https://github.com/giis-uniovi/retorch-st-fullteaching)), so please cite the upstream FullTeaching repository:
+
+> Fuente, P. et al. *FullTeaching* [Computer software]. https://github.com/OpenVidu/full-teaching
+
+```bibtex
+@software{FullTeaching,
+  author  = {Fuente, Pablo and others},
+  title   = {{FullTeaching}},
+  url     = {https://github.com/OpenVidu/full-teaching},
+  license = {Apache-2.0}
+}
+```
+
+> TODO: this entry is built from the metadata found in the SUT (author in the frontend `package.json`, repository URL and Apache-2.0 license) and has not been confirmed with the upstream authors. Complete it (full author list, year, version) if a formal reference is preferred.
+
 ---
 
 <p align="center">
