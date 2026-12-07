@@ -3,7 +3,7 @@
     Deploy the FullTeaching SUT stack (Windows), from the repo root.
 
 .DESCRIPTION
-    Thin wrapper around selenium-java\deploy-sut.ps1: it just makes sure the
+    Thin wrapper around testselenium-java\deploy-sut.ps1: it just makes sure the
     fetched folders exist and that local.env is in place, then delegates.
     Requires Docker Desktop running. Run setup-sut.ps1 first.
 
@@ -23,13 +23,13 @@ param(
 $ErrorActionPreference = "Stop"
 
 $RootDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$TestDir = Join-Path $RootDir "selenium-java"
+$TestDir = Join-Path $RootDir "testselenium-java"
 $DeployScript = Join-Path $TestDir "deploy-sut.ps1"
 $EnvFile = Join-Path $TestDir "local.env"
 $SourceEnvFile = Join-Path $TestDir ".retorch\envfiles\local.env"
 
 if (-not (Test-Path $DeployScript)) {
-    Write-Error "$DeployScript not found. Run .\setup-sut.ps1 first to fetch sut\ and selenium-java\."
+    Write-Error "$DeployScript not found. Run .\setup-sut.ps1 first to fetch sut\ and testselenium-java\."
     exit 1
 }
 

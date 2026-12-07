@@ -1,6 +1,6 @@
 # FullTeaching E2E — Cypress + JavaScript
 
-Cypress/JavaScript port of the [`selenium-java`](../selenium-java) end-to-end test suite for
+Cypress/JavaScript port of the [`testselenium-java`](../testselenium-java) end-to-end test suite for
 FullTeaching, the RETORCH benchmark application under [`../sut`](../sut). Same test cases,
 same page-navigation logic, different stack: Cypress + Mocha instead of JUnit 5 + Selenium
 WebDriver.
@@ -12,16 +12,16 @@ Java suite's Maven layout, but the same functional split - one support module pe
 `common`/`utils` class, one spec per Java test class:
 
 ```
-cypress-js/
+testcypress-js/
 ├── cypress/
 │   ├── e2e/         # One spec per Java test class (≈ functional/test/**)
 │   ├── support/      # Constants, custom commands, navigation helpers (≈ common/*.java, utils/*.java)
-│   └── fixtures/     # Same user/session data as selenium-java/src/test/resources
+│   └── fixtures/     # Same user/session data as testselenium-java/src/test/resources
 ├── cypress.config.js
 └── package.json
 ```
 
-| selenium-java (Java class)                             | cypress-js                                    |
+| testselenium-java (Java class)                             | testcypress-js                                    |
 |-----------------------------------------------------------|-------------------------------------------------|
 | `common.Constants`                                      | `support/constants.js`                            |
 | `common.BaseLoggedTest` (login/logout/dialog methods)     | `support/commands/auth.js` custom commands (`cy.login`, `cy.logout`, ...) + global hooks in `support/e2e.js` |
@@ -57,7 +57,7 @@ Rather than work around this (e.g. spawning a second, Puppeteer-controlled brows
 structure and a header comment explaining why, so the gap is visible and intentional instead
 of silently missing. This mirrors how `RetorchGenerateJenkinfileTest` was excluded from the
 Python port - and is arguably itself a useful data point for the RETORCH framework
-comparison this suite exists to support: `selenium-java` and `puppeteer-python` *can* run
+comparison this suite exists to support: `testselenium-java` and `testpuppeteer-python` *can* run
 these scenarios (each launches independent browser instances per user), Cypress cannot.
 
 ## Where Cypress simplifies things
@@ -85,7 +85,7 @@ model already does what they exist for:
 ## Running
 
 ```bash
-cd cypress-js
+cd testcypress-js
 npm install
 
 # Point at a running FullTeaching instance (see ../deploy.sh / ../deploy.ps1)
@@ -95,12 +95,12 @@ npx cypress open   # interactive
 npm test            # headless (cypress run)
 ```
 
-Environment variables (same names as `selenium-java`'s `BaseLoggedTest`):
+Environment variables (same names as `testselenium-java`'s `BaseLoggedTest`):
 
 | Variable    | Meaning                                                | Default                 |
 |-------------|-----------------------------------------------------------|---------------------------|
 | `SUT_URL`   | Base URL of the running FullTeaching app (becomes Cypress's `baseUrl`) | `https://localhost:5000`  |
 
 Test data fixtures live in `cypress/fixtures/` - the same users/sessions as
-`selenium-java/src/test/resources/inputs/` (as JSON, Cypress's native fixture format), so
+`testselenium-java/src/test/resources/inputs/` (as JSON, Cypress's native fixture format), so
 both suites exercise the same data against the same SUT.

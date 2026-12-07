@@ -5,10 +5,10 @@
 # https://github.com/giis-uniovi/retorch-st-fullteaching
 # and must never be committed to this repo.
 /sut/
-/selenium-java/
+/testselenium-java/
 
 ##############################
-## Node / Cypress (cypress-js)
+## Node / Cypress (testcypress-js)
 ##############################
 node_modules/
 npm-debug.log*
@@ -20,7 +20,7 @@ cypress/videos/
 .npm/
 
 ##############################
-## Python (puppeteer-python)
+## Python (testpuppeteer-python)
 ##############################
 __pycache__/
 *.py[cod]
@@ -42,7 +42,7 @@ logs/
 poetry.toml
 
 ##############################
-## .NET / Playwright (playwright-csharp)
+## .NET / Playwright (testplaywright-csharp)
 ##############################
 bin/
 obj/

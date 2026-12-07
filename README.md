@@ -15,11 +15,11 @@ with four tools and run against the same system. The application and the Seleniu
 | Folder | Contents |
 |---|---|
 | [`sut/`](sut) | The FullTeaching application (Spring Boot backend + Angular frontend, MySQL and OpenVidu). **Fetched, git-ignored** |
-| [`selenium-java/`](selenium-java) | E2E suite with Java + JUnit 5 + Selenium, plus the RETORCH configuration. **Fetched, git-ignored** |
-| [`cypress-js/`](cypress-js) | The same suite with JavaScript + Cypress |
-| [`playwright-csharp/`](playwright-csharp) | The same suite with C# + NUnit + Playwright |
-| [`puppeteer-python/`](puppeteer-python) | The same suite with Python + pytest + Puppeteer (through a Node bridge) |
-| [`docs/`](docs) | The 16 functional requirements of FullTeaching, in [English](docs/userrequirements_en.txt) and [Spanish](docs/userrequirements_es.txt) |
+| [`testselenium-java/`](testselenium-java) | E2E suite with Java + JUnit 5 + Selenium, plus the RETORCH configuration. **Fetched, git-ignored** |
+| [`testcypress-js/`](testcypress-js) | The same suite with JavaScript + Cypress |
+| [`testplaywright-csharp/`](testplaywright-csharp) | The same suite with C# + NUnit + Playwright |
+| [`testpuppeteer-python/`](testpuppeteer-python) | The same suite with Python + pytest + Puppeteer (through a Node bridge) |
+| [`docs/`](docs) | The 16 functional requirements of FullTeaching, in [English](docs/userrequirements_en.md) and [Spanish](docs/userrequirements_es.md) |
 | [`.github/`](.github) | CI workflow, the composite action that starts the SUT, the test-summary script and Dependabot |
 
 At the root: [`setup-sut.sh`](setup-sut.sh) / [`setup-sut.ps1`](setup-sut.ps1) fetch the two git-ignored folders,
@@ -37,7 +37,7 @@ skipped.
 
 ## Deployment
 
-**The first step is always the same:** fetch the SUT. `sut/` and `selenium-java/` do not exist after a `git clone`; they
+**The first step is always the same:** fetch the SUT. `sut/` and `testselenium-java/` do not exist after a `git clone`; they
 are cloned from upstream by
 
 ```bash
@@ -45,8 +45,8 @@ are cloned from upstream by
 ```
 
 Run it again at any time to refresh both folders to the latest upstream state (it deletes and replaces them). The script
-also points the build context of `selenium-java/docker-compose.yml` at `../sut`, so no copy of `sut/` is needed inside
-`selenium-java/`. Requirements: Git and Docker with Compose.
+also points the build context of `testselenium-java/docker-compose.yml` at `../sut`, so no copy of `sut/` is needed inside
+`testselenium-java/`. Requirements: Git and Docker with Compose.
 
 ### The stack the suites run against
 
@@ -79,7 +79,7 @@ the published port.
 
 ### The RETORCH stack (Selenium)
 
-`deploy.sh` / `deploy.ps1` start the stack defined in `selenium-java/` (`docker-compose.yml` + `docker-compose.local.yml`,
+`deploy.sh` / `deploy.ps1` start the stack defined in `testselenium-java/` (`docker-compose.yml` + `docker-compose.local.yml`,
 project `local`), the one the upstream RETORCH/Jenkins pipeline uses. Pass `down` / `-Down` to stop it.
 
 ```bash
@@ -105,34 +105,34 @@ All suites read the application URL from `SUT_URL` (default `https://localhost:5
 Requirements: JDK 11 and Maven; Chrome.
 
 ```bash
-cd selenium-java
+cd testselenium-java
 mvn test -Dtest=FullTeachingEndToEndEChatTests -DTJOB_NAME=local -DSUT_URL=https://localhost:5000
 ```
 
-Details in `selenium-java/README.md` once fetched.
+Details in `testselenium-java/README.md` once fetched.
 
 ### Cypress + JavaScript
 
 Requirements: Node.js 22 and Google Chrome.
 
 ```bash
-cd cypress-js
+cd testcypress-js
 npm ci
 npx cypress run --browser chrome      # everything: 27 tests (3 more are skipped on purpose)
 npx cypress open                      # interactive mode
 npm run lint
 ```
 
-JUnit files (one per spec) are written to `cypress-js/results/` when `CI` is set. If Cypress fails to start with
+JUnit files (one per spec) are written to `testcypress-js/results/` when `CI` is set. If Cypress fails to start with
 `bad option` from a VS Code terminal, run `unset ELECTRON_RUN_AS_NODE` first (PowerShell:
-`Remove-Item Env:ELECTRON_RUN_AS_NODE`). More details in [`cypress-js/README.md`](cypress-js/README.md).
+`Remove-Item Env:ELECTRON_RUN_AS_NODE`). More details in [`testcypress-js/README.md`](testcypress-js/README.md).
 
 ### Playwright + C#
 
 Requirements: .NET SDK 8 and PowerShell 7 (`pwsh`).
 
 ```bash
-cd playwright-csharp
+cd testplaywright-csharp
 dotnet build
 pwsh bin/Debug/net8.0/playwright.ps1 install --with-deps chromium    # once: downloads the browser
 dotnet test --settings .runsettings                                   # everything: 27 tests
@@ -141,7 +141,7 @@ dotnet format --verify-no-changes                                     # style ch
 ```
 
 Results: `dotnet test --logger "trx;LogFileName=results.trx" --results-directory TestResults`. More details in
-[`playwright-csharp/README.md`](playwright-csharp/README.md).
+[`testplaywright-csharp/README.md`](testplaywright-csharp/README.md).
 
 ### Puppeteer + Python
 
@@ -149,7 +149,7 @@ Requirements: Python 3.12+, Node.js 22.12+ and Google Chrome. Puppeteer runs in 
 client; the system Chrome is used, no browser is downloaded.
 
 ```bash
-cd puppeteer-python
+cd testpuppeteer-python
 (cd bridge && PUPPETEER_SKIP_DOWNLOAD=true npm ci)
 pip install .
 python -m pytest -m bridge        # bridge smoke tests (12), no SUT needed
@@ -160,7 +160,7 @@ HEADED=1 python -m pytest         # watch the browser
 
 Output: JUnit XML in `results/puppeteer.xml`, coverage in `coverage.xml`, logs in `logs/pytest.log`, and a screenshot plus
 the browser console errors of every failed test. The tests that need live camera and microphone (`-m media`) run in their
-own Chrome and are re-run once on failure. More details in [`puppeteer-python/README.md`](puppeteer-python/README.md).
+own Chrome and are re-run once on failure. More details in [`testpuppeteer-python/README.md`](testpuppeteer-python/README.md).
 
 ### Continuous Integration
 

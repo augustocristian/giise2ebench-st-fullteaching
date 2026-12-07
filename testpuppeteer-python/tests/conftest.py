@@ -16,7 +16,7 @@ test its own isolated page (own cookies, storage and camera/microphone permissio
 of a video session.
 
 Environment variables: SUT_URL, tjob_name, TEACHER_BROWSER, STUDENT_BROWSER (as in
-selenium-java), HEADED=1 to show Chrome, PUPPETEER_EXECUTABLE_PATH, BROWSER_ARGS (extra Chrome
+testselenium-java), HEADED=1 to show Chrome, PUPPETEER_EXECUTABLE_PATH, BROWSER_ARGS (extra Chrome
 flags, space separated); see fullteaching_e2e/common/config.py.
 """
 import logging

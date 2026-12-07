@@ -8,7 +8,7 @@
 # error (500)" and the chat and video tests cannot pass. openvidu-browser also warns that it is only compatible
 # with the same OpenVidu version or the minor right after it, so the server is set to 2.32.1.
 # Since 2.32 the all-in-one image (OpenVidu server + Kurento) is published as openvidu/openvidu-dev; the old
-# openvidu-server-kms name has no 2.32 tag. Its settings are the ones of selenium-java/docker-compose.yml, with
+# openvidu-server-kms name has no 2.32 tag. Its settings are the ones of testselenium-java/docker-compose.yml, with
 # the public host set to localhost so the browser reaches the published port 4443:
 #   - DOMAIN_OR_PUBLIC_IP replaces the 2.3.0-era OPENVIDU_PUBLICURL (the old name is silently ignored).
 #   - The image defaults to plain HTTP; the app and the browser need HTTPS/WSS, so it is switched back on.

@@ -1,24 +1,24 @@
 # FullTeaching E2E — Playwright + C#
 
-Playwright/.NET (C#) port of the [`selenium-java`](../selenium-java) end-to-end test suite for
+Playwright/.NET (C#) port of the [`testselenium-java`](../testselenium-java) end-to-end test suite for
 FullTeaching, the RETORCH benchmark application under [`../sut`](../sut). Same test cases,
 same page-navigation logic, different stack: NUnit + Microsoft.Playwright instead of JUnit 5 +
 Selenium WebDriver.
 
 ## Layout
 
-Mirrors the package split of `selenium-java/src/test/java/.../{common,utils,functional/test}`:
+Mirrors the package split of `testselenium-java/src/test/java/.../{common,utils,functional/test}`:
 
 ```
-playwright-csharp/
+testplaywright-csharp/
 ├── Common/          # Constants, TestConfig, navigation helpers, exceptions, BrowserUser (≈ common/*.java)
 ├── Utils/           # User/UserLoader/ParameterLoader (≈ utils/*.java)
 ├── Tests/           # One test class per Java test class (≈ functional/test/**)
-├── Resources/       # Same CSV/properties fixtures as selenium-java/src/test/resources
+├── Resources/       # Same CSV/properties fixtures as testselenium-java/src/test/resources
 └── PlaywrightTests.csproj
 ```
 
-| selenium-java (Java class)                    | playwright-csharp (C# class)                        |
+| testselenium-java (Java class)                    | testplaywright-csharp (C# class)                        |
 |-----------------------------------------------|-------------------------------------------------------|
 | `common.Constants`                            | `Common.Constants`                                      |
 | `common.BrowserUser` / `ChromeUser`           | `Common.BrowserUser`                                     |
@@ -47,7 +47,7 @@ playwright-csharp/
 
 `EChatTests`, `VideoSessionTests` and `LoggedVideoSessionTests` need a teacher and one or more
 students logged in and interacting **simultaneously** (live chat, a shared video call). The
-[Cypress port](../cypress-js) cannot do this at all - Cypress drives exactly one browser tab
+[Cypress port](../testcypress-js) cannot do this at all - Cypress drives exactly one browser tab
 per test by design - so those three specs are written but skipped there.
 
 Playwright has no such limitation: its `IBrowserContext` is an isolated session (own cookies,
@@ -91,7 +91,7 @@ model already does what they exist for:
 ## Running
 
 ```bash
-cd playwright-csharp
+cd testplaywright-csharp
 dotnet restore
 dotnet build
 pwsh bin/Debug/net8.0/playwright.ps1 install --with-deps chromium   # first run only
@@ -103,7 +103,7 @@ export tjob_name=local
 dotnet test --settings .runsettings
 ```
 
-Environment variables (the first three use the same names as `selenium-java`'s `BaseLoggedTest`;
+Environment variables (the first three use the same names as `testselenium-java`'s `BaseLoggedTest`;
 all of them are read in one place, `Common/TestConfig.cs`):
 
 | Variable                   | Meaning                                                                    | Default                  |
@@ -127,6 +127,6 @@ also attached to the NUnit test result.
 `Microsoft.Playwright.NUnit` must always be bumped together (and the browsers re-installed).
 
 Test data fixtures live in `Resources/Inputs/` — same CSV/properties files as
-`selenium-java/src/test/resources/inputs/`, so both suites exercise the same users/sessions
+`testselenium-java/src/test/resources/inputs/`, so both suites exercise the same users/sessions
 against the same SUT. `Resources/` is copied next to the built test assembly by the `.csproj`,
 so paths resolve regardless of the working directory `dotnet test` is invoked from.

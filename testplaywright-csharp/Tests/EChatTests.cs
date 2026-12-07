@@ -10,7 +10,7 @@ namespace FullTeaching.E2E.Tests;
 /// Ported from functional/test/media/FullTeachingEndToEndEChatTests.java.
 ///
 /// Unlike the Cypress port (where this scenario has no equivalent and is skipped - see
-/// cypress-js/cypress/e2e/echat.cy.js), Playwright's browser contexts are explicitly designed
+/// testcypress-js/cypress/e2e/echat.cy.js), Playwright's browser contexts are explicitly designed
 /// to isolate several simultaneous logged-in sessions within one browser process, which is the
 /// documented Playwright pattern for exactly this "two users interacting live" scenario. See
 /// BrowserUser's doc comment and BaseTest.CreateSecondaryUserAsync.

@@ -2,7 +2,7 @@
 // sessions, exchanging chat messages in the same video session. Cypress cannot drive two
 // concurrent authenticated sessions within one spec, so the test is left skipped rather than
 // worked around (e.g. a second browser spawned via cy.task()). The gap is kept as a data point
-// for the RETORCH framework comparison; the selenium-java and puppeteer-python suites run it.
+// for the RETORCH framework comparison; the testselenium-java and testpuppeteer-python suites run it.
 const { getTestTeachers } = require("../support/testData");
 
 describe("One-to-one chat in a video session", () => {

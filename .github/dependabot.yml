@@ -3,7 +3,7 @@ version: 2
 updates:
   # Cypress + JavaScript suite
   - package-ecosystem: npm
-    directory: /cypress-js
+    directory: /testcypress-js
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
@@ -13,12 +13,12 @@ updates:
       - javascript
       - cypress
     groups:
-      cypress-js-minor-and-patch:
+      testcypress-js-minor-and-patch:
         update-types: [minor, patch]
 
   # Playwright + C# suite
   - package-ecosystem: nuget
-    directory: /playwright-csharp
+    directory: /testplaywright-csharp
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
@@ -31,14 +31,14 @@ updates:
       playwright:
         patterns:
           - "Microsoft.Playwright*"
-      playwright-csharp-minor-and-patch:
+      testplaywright-csharp-minor-and-patch:
         update-types: [minor, patch]
         exclude-patterns:
           - "Microsoft.Playwright*"
 
   # Puppeteer + Python suite (test dependencies)
   - package-ecosystem: pip
-    directory: /puppeteer-python
+    directory: /testpuppeteer-python
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
@@ -51,14 +51,14 @@ updates:
       pytest:
         patterns:
           - "pytest*"
-      puppeteer-python-minor-and-patch:
+      testpuppeteer-python-minor-and-patch:
         update-types: [minor, patch]
         exclude-patterns:
           - "pytest*"
 
   # Puppeteer + Python suite (Node bridge that drives the browser)
   - package-ecosystem: npm
-    directory: /puppeteer-python/bridge
+    directory: /testpuppeteer-python/bridge
     schedule:
       interval: weekly
     open-pull-requests-limit: 5

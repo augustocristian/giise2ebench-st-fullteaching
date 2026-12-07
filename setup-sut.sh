@@ -3,7 +3,7 @@
 #
 # Clones https://github.com/giis-uniovi/retorch-st-fullteaching and splits it into:
 #   ./sut            - the FullTeaching application (System Under Test)
-#   ./selenium-java   - everything else (Selenium/Java E2E test suite, RETORCH
+#   ./testselenium-java   - everything else (Selenium/Java E2E test suite, RETORCH
 #                        config, pom.xml, docker-compose files, etc.)
 #
 # Both folders are gitignored: they are fetched on demand, never committed.
@@ -16,7 +16,7 @@ set -euo pipefail
 REPO_URL="https://github.com/giis-uniovi/retorch-st-fullteaching.git"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SUT_DIR="$ROOT_DIR/sut"
-TEST_DIR="$ROOT_DIR/selenium-java"
+TEST_DIR="$ROOT_DIR/testselenium-java"
 
 TMP_DIR="$(mktemp -d)"
 cleanup() { rm -rf "$TMP_DIR"; }
@@ -43,8 +43,8 @@ shopt -s dotglob
 mv "$TMP_DIR/repo"/* "$TEST_DIR"/
 shopt -u dotglob
 
-# Upstream builds the SUT from ./sut relative to selenium-java/, but here sut/ lives at the repo
-# root (selenium-java/sut must not exist). Point the compose build context at ../sut instead.
+# Upstream builds the SUT from ./sut relative to testselenium-java/, but here sut/ lives at the repo
+# root (testselenium-java/sut must not exist). Point the compose build context at ../sut instead.
 COMPOSE_FILE="$TEST_DIR/docker-compose.yml"
 if [ -f "$COMPOSE_FILE" ]; then
     sed -i.bak 's#^\([[:space:]]*context:[[:space:]]*\)\./sut[[:space:]]*$#\1../sut#' "$COMPOSE_FILE"
@@ -57,4 +57,4 @@ fi
 
 echo "==> Done"
 echo "    sut/           -> $SUT_DIR"
-echo "    selenium-java/ -> $TEST_DIR"
+echo "    testselenium-java/ -> $TEST_DIR"

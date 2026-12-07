@@ -18,7 +18,7 @@ inputs:
 runs:
   using: composite
   steps:
-    # Fetches sut/ (compose file + sources) and selenium-java/ (both gitignored, never committed).
+    # Fetches sut/ (compose file + sources) and testselenium-java/ (both gitignored, never committed).
     - name: Fetch the SUT
       shell: bash
       run: bash ./setup-sut.sh

@@ -2,7 +2,7 @@
   "name": "fullteaching-e2e-cypress-js",
   "version": "1.1.1",
   "private": true,
-  "description": "FullTeaching E2E test suite implemented with Cypress and JavaScript, a RETORCH benchmark counterpart of the selenium-java suite",
+  "description": "FullTeaching E2E test suite implemented with Cypress and JavaScript, a RETORCH benchmark counterpart of the testselenium-java suite",
   "engines": {
     "node": "^22.0.0 || ^24.0.0 || >=26.0.0"
   },

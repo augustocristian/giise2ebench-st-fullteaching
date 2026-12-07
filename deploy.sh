@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # deploy.sh - Deploy the FullTeaching SUT stack (Linux/macOS), from the repo root.
 #
-# Thin wrapper around selenium-java/deploy-sut.sh: it just makes sure the
+# Thin wrapper around testselenium-java/deploy-sut.sh: it just makes sure the
 # fetched folders exist and that local.env is in place, then delegates.
 #
 # Usage:   ./deploy.sh          (build + start the SUT, uses TJOB_NAME=local)
@@ -11,14 +11,14 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TEST_DIR="$ROOT_DIR/selenium-java"
+TEST_DIR="$ROOT_DIR/testselenium-java"
 DEPLOY_SCRIPT="$TEST_DIR/deploy-sut.sh"
 ENV_FILE="$TEST_DIR/local.env"
 SOURCE_ENV_FILE="$TEST_DIR/.retorch/envfiles/local.env"
 
 if [ ! -f "$DEPLOY_SCRIPT" ]; then
     echo "ERROR: $DEPLOY_SCRIPT not found." >&2
-    echo "Run ./scripts/setup-sut.sh first to fetch sut/ and selenium-java/." >&2
+    echo "Run ./scripts/setup-sut.sh first to fetch sut/ and testselenium-java/." >&2
     exit 1
 fi
 

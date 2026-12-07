@@ -1,6 +1,6 @@
 # FullTeaching E2E - Python + Puppeteer
 
-Python port of the [`selenium-java`](../selenium-java) end-to-end test suite for FullTeaching, the
+Python port of the [`testselenium-java`](../testselenium-java) end-to-end test suite for FullTeaching, the
 RETORCH benchmark application under [`../sut`](../sut). Same test cases, same page-navigation
 logic, different stack: pytest + pytest-asyncio + the **current Puppeteer** (pinned to 25.18.1)
 instead of JUnit 5 + Selenium WebDriver.
@@ -37,7 +37,7 @@ Puppeteer. The architecture is the one of the DevorApp and ClimaNuvem Puppeteer 
 ## Layout
 
 ```
-puppeteer-python/
+testpuppeteer-python/
 ├── bridge/                 # Node bridge: package.json, package-lock.json, server.mjs
 ├── fullteaching_e2e/
 │   ├── browser/            # Python client of the bridge: Browser, BrowserContext, Page, Locator, TestId, errors
@@ -47,11 +47,11 @@ puppeteer-python/
 │   ├── bridge/             # smoke test of the Python-Node bridge (no SUT needed)
 │   ├── conftest.py         # fixtures: app_config, sut_url, browser (session), page, user, browser_factory
 │   └── test_*.py           # one module per Java test class (≈ functional/test/**)
-├── resources/inputs/       # Same CSV/properties fixtures as selenium-java/src/test/resources
+├── resources/inputs/       # Same CSV/properties fixtures as testselenium-java/src/test/resources
 └── pyproject.toml          # dependencies (exact versions), pytest, asyncio and logging config
 ```
 
-| selenium-java (Java class)                   | puppeteer-python (Python module)                      |
+| testselenium-java (Java class)                   | testpuppeteer-python (Python module)                      |
 |-----------------------------------------------|--------------------------------------------------------|
 | `common.Constants`                            | `fullteaching_e2e.common.constants`                     |
 | `common.BrowserUser` / `ChromeUser`           | `fullteaching_e2e.common.browser_user.BrowserUser`      |
@@ -230,11 +230,11 @@ await page.wait_for_function(
 ## CI
 
 ```bash
-cd puppeteer-python && pip install .
+cd testpuppeteer-python && pip install .
 cd bridge && PUPPETEER_SKIP_DOWNLOAD=true npm ci
 cd .. && python -m pytest -m bridge          # no SUT needed
 python -m pytest -m e2e                       # needs the SUT at SUT_URL
 ```
 
 Test data fixtures live in `resources/inputs/`, the same CSV/properties files as
-`selenium-java/src/test/resources/inputs/`, so both suites exercise the same users and sessions against the same SUT.
+`testselenium-java/src/test/resources/inputs/`, so both suites exercise the same users and sessions against the same SUT.

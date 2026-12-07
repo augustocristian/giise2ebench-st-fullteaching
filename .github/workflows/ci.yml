@@ -38,7 +38,7 @@ jobs:
     needs: [build-sut]
     defaults:
       run:
-        working-directory: cypress-js
+        working-directory: testcypress-js
     steps:
       - uses: actions/checkout@v7
 
@@ -46,7 +46,7 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
-          cache-dependency-path: cypress-js/package-lock.json
+          cache-dependency-path: testcypress-js/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -61,7 +61,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Fetches sut/ (compose file + sources) and selenium-java/ (both gitignored, never committed).
+      # Fetches sut/ (compose file + sources) and testselenium-java/ (both gitignored, never committed).
       - name: Fetch the SUT
         run: bash ./setup-sut.sh
 
@@ -100,21 +100,21 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
-          cache-dependency-path: cypress-js/package-lock.json
+          cache-dependency-path: testcypress-js/package-lock.json
 
       - name: Install dependencies
-        working-directory: cypress-js
+        working-directory: testcypress-js
         run: npm ci
 
       - name: Cache Cypress binary
         uses: actions/cache@v6
         with:
           path: ~/.cache/Cypress
-          key: cypress-${{ runner.os }}-${{ hashFiles('cypress-js/package-lock.json') }}
+          key: cypress-${{ runner.os }}-${{ hashFiles('testcypress-js/package-lock.json') }}
 
       # npm >= 11 may skip the Cypress postinstall: verify/download the binary explicitly.
       - name: Install Cypress binary
-        working-directory: cypress-js
+        working-directory: testcypress-js
         run: npx cypress install && npx cypress verify
 
       - name: Start the SUT
@@ -124,23 +124,23 @@ jobs:
           sut-url: ${{ env.SUT_URL }}
 
       - name: Run Cypress specs
-        working-directory: cypress-js
+        working-directory: testcypress-js
         run: npx cypress run --browser chrome
         env:
           SUT_URL: ${{ env.SUT_URL }}
 
       - name: Test summary
         if: always()
-        run: python3 .github/scripts/test_summary.py --title "Cypress + JavaScript" --format junit 'cypress-js/results/*.xml'
+        run: python3 .github/scripts/test_summary.py --title "Cypress + JavaScript" --format junit 'testcypress-js/results/*.xml'
 
       - name: Upload screenshots and JUnit results
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: cypress-js-reports
+          name: testcypress-js-reports
           path: |
-            cypress-js/cypress/screenshots/
-            cypress-js/results/
+            testcypress-js/cypress/screenshots/
+            testcypress-js/results/
           if-no-files-found: ignore
 
       - name: Dump SUT logs
@@ -171,7 +171,7 @@ jobs:
     needs: [build-sut]
     defaults:
       run:
-        working-directory: playwright-csharp
+        working-directory: testplaywright-csharp
     steps:
       - uses: actions/checkout@v7
 
@@ -201,7 +201,7 @@ jobs:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
       - name: Restore and build
-        working-directory: playwright-csharp
+        working-directory: testplaywright-csharp
         run: |
           dotnet restore
           dotnet build --no-restore --configuration Release
@@ -210,11 +210,11 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-${{ hashFiles('playwright-csharp/PlaywrightTests.csproj') }}
+          key: playwright-${{ runner.os }}-${{ hashFiles('testplaywright-csharp/PlaywrightTests.csproj') }}
 
       # The browsers themselves are version-pinned by Microsoft.Playwright; --with-deps also installs the OS libraries.
       - name: Install Playwright browsers
-        working-directory: playwright-csharp
+        working-directory: testplaywright-csharp
         run: pwsh bin/Release/net8.0/playwright.ps1 install --with-deps chromium
 
       - name: Start the SUT
@@ -224,23 +224,23 @@ jobs:
           sut-url: ${{ env.SUT_URL }}
 
       - name: Run Playwright tests
-        working-directory: playwright-csharp
+        working-directory: testplaywright-csharp
         run: >
           dotnet test --no-build --configuration Release --settings .runsettings
-          --logger "trx;LogFileName=playwright-csharp.trx" --results-directory TestResults
+          --logger "trx;LogFileName=testplaywright-csharp.trx" --results-directory TestResults
         env:
           SUT_URL: ${{ env.SUT_URL }}
 
       - name: Test summary
         if: always()
-        run: python3 .github/scripts/test_summary.py --title "Playwright + C#" --format trx 'playwright-csharp/TestResults/*.trx'
+        run: python3 .github/scripts/test_summary.py --title "Playwright + C#" --format trx 'testplaywright-csharp/TestResults/*.trx'
 
       - name: Upload TRX results
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: playwright-csharp-reports
-          path: playwright-csharp/TestResults/
+          name: testplaywright-csharp-reports
+          path: testplaywright-csharp/TestResults/
           if-no-files-found: ignore
 
       - name: Dump SUT logs
@@ -271,7 +271,7 @@ jobs:
     needs: [build-sut]
     defaults:
       run:
-        working-directory: puppeteer-python
+        working-directory: testpuppeteer-python
     steps:
       - uses: actions/checkout@v7
 
@@ -279,7 +279,7 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
-          cache-dependency-path: puppeteer-python/pyproject.toml
+          cache-dependency-path: testpuppeteer-python/pyproject.toml
 
       - uses: actions/setup-node@v7
         with:
@@ -308,21 +308,21 @@ jobs:
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
-          cache-dependency-path: puppeteer-python/pyproject.toml
+          cache-dependency-path: testpuppeteer-python/pyproject.toml
 
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
-          cache-dependency-path: puppeteer-python/bridge/package-lock.json
+          cache-dependency-path: testpuppeteer-python/bridge/package-lock.json
 
       - name: Install Python dependencies
-        working-directory: puppeteer-python
+        working-directory: testpuppeteer-python
         run: pip install .
 
       # Puppeteer drives the Chrome preinstalled on the runner (channel "chrome"): no browser download.
       - name: Install the Puppeteer bridge
-        working-directory: puppeteer-python/bridge
+        working-directory: testpuppeteer-python/bridge
         run: PUPPETEER_SKIP_DOWNLOAD=true npm ci
 
       - name: Start the SUT
@@ -332,7 +332,7 @@ jobs:
           sut-url: ${{ env.SUT_URL }}
 
       - name: Run Puppeteer tests
-        working-directory: puppeteer-python
+        working-directory: testpuppeteer-python
         # JUnit XML (results/puppeteer.xml), coverage and the log file are configured in pyproject.toml.
         run: python -m pytest
         env:
@@ -340,16 +340,16 @@ jobs:
 
       - name: Test summary
         if: always()
-        run: python3 .github/scripts/test_summary.py --title "Puppeteer + Python" --format junit 'puppeteer-python/results/*.xml'
+        run: python3 .github/scripts/test_summary.py --title "Puppeteer + Python" --format junit 'testpuppeteer-python/results/*.xml'
 
       - name: Upload JUnit results and logs
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: puppeteer-python-reports
+          name: testpuppeteer-python-reports
           path: |
-            puppeteer-python/results/
-            puppeteer-python/logs/
+            testpuppeteer-python/results/
+            testpuppeteer-python/logs/
           if-no-files-found: ignore
 
       - name: Dump SUT logs

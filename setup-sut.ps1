@@ -5,7 +5,7 @@
 .DESCRIPTION
     Clones https://github.com/giis-uniovi/retorch-st-fullteaching and splits it into:
       ./sut            - the FullTeaching application (System Under Test)
-      ./selenium-java   - everything else (Selenium/Java E2E test suite, RETORCH
+      ./testselenium-java   - everything else (Selenium/Java E2E test suite, RETORCH
                            config, pom.xml, docker-compose files, etc.)
 
     Both folders are gitignored: they are fetched on demand, never committed.
@@ -20,7 +20,7 @@ $ErrorActionPreference = "Stop"
 $RepoUrl = "https://github.com/giis-uniovi/retorch-st-fullteaching.git"
 $RootDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $SutDir = Join-Path $RootDir "sut"
-$TestDir = Join-Path $RootDir "selenium-java"
+$TestDir = Join-Path $RootDir "testselenium-java"
 
 $TmpDir = Join-Path ([System.IO.Path]::GetTempPath()) ([System.IO.Path]::GetRandomFileName())
 New-Item -ItemType Directory -Path $TmpDir -Force | Out-Null
@@ -55,8 +55,8 @@ try {
         Move-Item -Path $_.FullName -Destination $TestDir
     }
 
-    # Upstream builds the SUT from ./sut relative to selenium-java/, but here sut/ lives at the repo
-    # root (selenium-java\sut must not exist). Point the compose build context at ../sut instead.
+    # Upstream builds the SUT from ./sut relative to testselenium-java/, but here sut/ lives at the repo
+    # root (testselenium-java\sut must not exist). Point the compose build context at ../sut instead.
     $ComposeFile = Join-Path $TestDir "docker-compose.yml"
     if (Test-Path $ComposeFile) {
         $Utf8NoBom = New-Object System.Text.UTF8Encoding($false)
@@ -70,7 +70,7 @@ try {
 
     Write-Host "==> Done"
     Write-Host "    sut/           -> $SutDir"
-    Write-Host "    selenium-java/ -> $TestDir"
+    Write-Host "    testselenium-java/ -> $TestDir"
 }
 finally {
     Remove-Item -Recurse -Force $TmpDir -ErrorAction SilentlyContinue
