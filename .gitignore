@@ -6,6 +6,7 @@
 # and must never be committed to this repo.
 /sut/
 /testselenium-java/
+/selenium-java/
 
 ##############################
 ## Node / Cypress (testcypress-js)
