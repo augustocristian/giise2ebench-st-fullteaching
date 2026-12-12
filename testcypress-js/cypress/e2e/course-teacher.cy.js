@@ -133,42 +133,32 @@ describe("Teacher course main flow", () => {
           });
       });
 
-      // These tests edit the shared forum-test course and need exclusive access to it:
-      // configuration(READWRITE,1,exclusive).
-      describe("editing the forum test course", () => {
-        it("renames the course and restores its original name", () => {
-          const editionName = timestampedName("EDITION TEST");
+      // This test edits the shared forum-test course and needs exclusive access to it:
+      // configuration(READWRITE,1,exclusive). Like the Java suite, it runs the rename, description,
+      // forum and attenders checks as one test.
+      it("edits the forum test course values", function () {
+        const editionName = timestampedName("EDITION TEST");
 
-          cy.getCourseByName(constants.FORUM_TEST_COURSE_NAME)
-            .find(constants.COURSE_TITLE)
-            .invoke("text")
-            .then((text) => {
-              const oldName = text.trim();
+        cy.getCourseByName(constants.FORUM_TEST_COURSE_NAME)
+          .find(constants.COURSE_TITLE)
+          .invoke("text")
+          .then((text) => {
+            const oldName = text.trim();
 
-              cy.changeCourseName(oldName, editionName);
-              cy.assertCourseExists(editionName, { timeout: RENAME_TIMEOUT_MS });
-              cy.changeCourseName(editionName, oldName);
-              cy.assertCourseExists(oldName, { timeout: RENAME_TIMEOUT_MS });
-            });
-        });
+            cy.changeCourseName(oldName, editionName);
+            cy.assertCourseExists(editionName, { timeout: RENAME_TIMEOUT_MS });
+            cy.changeCourseName(editionName, oldName);
+            cy.assertCourseExists(oldName, { timeout: RENAME_TIMEOUT_MS });
+          });
 
-        it("rewrites the rich-text description", () => {
-          openCourse(constants.FORUM_TEST_COURSE_NAME);
-          rewriteHomeDescription();
-        });
+        openCourse(constants.FORUM_TEST_COURSE_NAME);
+        rewriteHomeDescription();
+        toggleForum();
 
-        it("toggles the forum off and on", () => {
-          openCourse(constants.FORUM_TEST_COURSE_NAME);
-          toggleForum();
-        });
-
-        it("lists the current user, highlighted, among the attenders", function () {
-          openCourse(constants.FORUM_TEST_COURSE_NAME);
-          cy.go2Tab(constants.ATTENDERS_ICON);
-          cy.getTabContent(constants.ATTENDERS_ICON);
-          cy.isUserInAttendersList(this.userName).should("eq", true);
-          cy.getHighlightedAttender().should("eq", this.userName);
-        });
+        cy.go2Tab(constants.ATTENDERS_ICON);
+        cy.getTabContent(constants.ATTENDERS_ICON);
+        cy.isUserInAttendersList(this.userName).should("eq", true);
+        cy.getHighlightedAttender().should("eq", this.userName);
       });
     });
   });
