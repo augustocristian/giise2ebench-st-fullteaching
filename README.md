@@ -183,6 +183,16 @@ upstream RETORCH pipeline.
 [Dependabot](.github/dependabot.yml) updates the dependencies of the Cypress, Playwright and Puppeteer suites (and of the
 Puppeteer bridge) weekly.
 
+## Contributing
+
+See the general contribution policies and guidelines for *giis-uniovi* at
+[CONTRIBUTING.md](https://github.com/giis-uniovi/.github/blob/main/profile/CONTRIBUTING.md).
+
+## Contact
+
+[Cristian Augusto](https://www.augustocristian.es) - [augustocristian@uniovi.es](mailto:augustocristian@uniovi.es) -
+[Software Engineering Research Group (GIIS) - University of Oviedo, ES](https://giis.uniovi.es)
+
 ## Cite us
 
 ### E2E benchmark
