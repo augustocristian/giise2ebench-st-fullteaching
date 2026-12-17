@@ -9,7 +9,8 @@
                            config, pom.xml, docker-compose files, etc.)
 
     Both folders are gitignored: they are fetched on demand, never committed.
-    Re-run this script any time to refresh them to the latest upstream state.
+    The upstream commit is pinned, so every run fetches the same version of both folders.
+    Set $env:FULLTEACHING_REF to a commit or branch to fetch another one (e.g. main).
 
 .EXAMPLE
     .\setup-sut.ps1
@@ -18,6 +19,7 @@
 $ErrorActionPreference = "Stop"
 
 $RepoUrl = "https://github.com/giis-uniovi/retorch-st-fullteaching.git"
+$Ref = $(if ($env:FULLTEACHING_REF) { $env:FULLTEACHING_REF } else { "86bb66e9bf93e5e3cd440933aac18017d4e6b6b1" })
 $RootDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $SutDir = Join-Path $RootDir "sut"
 $TestDir = Join-Path $RootDir "testselenium-java"
@@ -27,13 +29,16 @@ New-Item -ItemType Directory -Path $TmpDir -Force | Out-Null
 $CloneDir = Join-Path $TmpDir "repo"
 
 try {
-    Write-Host "==> Cloning $RepoUrl"
+    Write-Host "==> Fetching $RepoUrl at $Ref"
     # core.longpaths avoids "Filename too long" checkout failures on Windows
     # Windows PowerShell 5.1 turns anything git writes to stderr (its progress output) into a
     # terminating error under $ErrorActionPreference = "Stop"; check the exit code instead.
     $PrevPreference = $ErrorActionPreference
     $ErrorActionPreference = "Continue"
-    git -c core.longpaths=true clone --depth 1 --single-branch $RepoUrl $CloneDir
+    git init -q $CloneDir
+    if ($LASTEXITCODE -eq 0) { git -C $CloneDir config core.longpaths true }
+    if ($LASTEXITCODE -eq 0) { git -C $CloneDir fetch -q --depth 1 $RepoUrl $Ref }
+    if ($LASTEXITCODE -eq 0) { git -C $CloneDir checkout -q FETCH_HEAD }
     $CloneExit = $LASTEXITCODE
     $ErrorActionPreference = $PrevPreference
     if ($CloneExit -ne 0) { throw "git clone failed" }

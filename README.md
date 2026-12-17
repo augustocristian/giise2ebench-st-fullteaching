@@ -44,7 +44,7 @@ are cloned from upstream by
 ./setup-sut.sh          # Windows: .\setup-sut.ps1
 ```
 
-Run it again at any time to refresh both folders to the latest upstream state (it deletes and replaces them). The script
+The script fetches a pinned upstream commit, so every run yields the same version; set `FULLTEACHING_REF=<commit or branch>` to fetch another one. Running it again deletes and replaces both folders. The script
 also points the build context of `testselenium-java/docker-compose.yml` at `../sut`, so no copy of `sut/` is needed inside
 `testselenium-java/`. Requirements: Git and Docker with Compose.
 

@@ -7,13 +7,15 @@
 #                        config, pom.xml, docker-compose files, etc.)
 #
 # Both folders are gitignored: they are fetched on demand, never committed.
-# Re-run this script any time to refresh them to the latest upstream state.
+# The upstream commit is pinned, so every run fetches the same version of both folders.
+# Set FULLTEACHING_REF=<commit or branch> to fetch another one (e.g. FULLTEACHING_REF=main).
 #
 # Usage: ./setup-sut.sh
 
 set -euo pipefail
 
 REPO_URL="https://github.com/giis-uniovi/retorch-st-fullteaching.git"
+REF="${FULLTEACHING_REF:-86bb66e9bf93e5e3cd440933aac18017d4e6b6b1}"
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SUT_DIR="$ROOT_DIR/sut"
 TEST_DIR="$ROOT_DIR/testselenium-java"
@@ -22,8 +24,11 @@ TMP_DIR="$(mktemp -d)"
 cleanup() { rm -rf "$TMP_DIR"; }
 trap cleanup EXIT
 
-echo "==> Cloning $REPO_URL"
-git -c core.longpaths=true clone --depth 1 --single-branch "$REPO_URL" "$TMP_DIR/repo"
+echo "==> Fetching $REPO_URL at $REF"
+git init -q "$TMP_DIR/repo"
+git -C "$TMP_DIR/repo" config core.longpaths true
+git -C "$TMP_DIR/repo" fetch -q --depth 1 "$REPO_URL" "$REF"
+git -C "$TMP_DIR/repo" checkout -q FETCH_HEAD
 
 if [ ! -d "$TMP_DIR/repo/sut" ]; then
     echo "ERROR: expected 'sut' folder not found in cloned repo." >&2
