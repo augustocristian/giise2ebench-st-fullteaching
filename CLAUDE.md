@@ -4,8 +4,8 @@
 
 **Before doing any work in this repository, run the setup script:**
 
-- Linux/macOS: `./setup-sut.sh`
-- Windows: `.\setup-sut.ps1`
+- Linux/macOS: `./deploy.sh fetch`
+- Windows: `.\deploy.ps1 fetch`
 
 This clones [retorch-st-fullteaching](https://github.com/giis-uniovi/retorch-st-fullteaching)
 and populates two gitignored folders at the repo root: `sut/` and `testselenium-java/`.
@@ -18,10 +18,10 @@ absence, and do not assume a previous session already fetched them.
 ## What this repo is
 
 A benchmark wrapper around the RETORCH FullTeaching System Test suite. This repo
-itself only holds the setup/deploy scripts, `docs/` (functional requirements),
+itself only holds the deployment script, `docs/` (functional requirements),
 `.gitignore`, and this file; the actual application and tests live upstream at
 [giis-uniovi/retorch-st-fullteaching](https://github.com/giis-uniovi/retorch-st-fullteaching)
-and are pulled in locally by `setup-sut.sh` / `setup-sut.ps1`.
+and are pulled in locally by `deploy.sh fetch` / `deploy.ps1 fetch`.
 
 Upstream, that repo is a detached fork of
 [FullTeaching](https://github.com/elastest/full-teaching) (an OpenVidu-based
@@ -47,10 +47,8 @@ Selenium/Java end-to-end test suite.
 │   ├── deploy-sut.sh         # Linux/Mac helper: build+start the SUT stack (as shipped upstream)
 │   ├── deploy-sut.ps1        # Windows helper: build+start the SUT stack (as shipped upstream)
 │   └── Jenkinsfile           # CI pipeline definition
-├── setup-sut.sh             # Linux/macOS: fetch sut/ and testselenium-java/ from upstream
-├── setup-sut.ps1            # Windows: fetch sut/ and testselenium-java/ from upstream
-├── deploy.sh                 # Linux/macOS: deploy the SUT stack (wraps testselenium-java/deploy-sut.sh)
-├── deploy.ps1                 # Windows: deploy the SUT stack (wraps testselenium-java/deploy-sut.ps1)
+├── deploy.sh                 # deployment script (up, down, fetch...)
+├── deploy.ps1                 # same, for Windows
 ├── docs/
 │   ├── userrequirements_en.md  # FullTeaching functional requirements (English)
 │   └── userrequirements_es.md  # FullTeaching functional requirements (Spanish)
@@ -67,11 +65,11 @@ rule above); everything else in this tree is tracked in this repo.
 - The test suite is a standard Maven project (`testselenium-java/pom.xml`, Java 11).
   Run tests from inside `testselenium-java/`, e.g.:
   `mvn test -Dtest=FullTeachingEndToEndEChatTests -DTJOB_NAME=local -DSUT_URL=https://localhost:5000`
-- To bring up the SUT locally before running tests, use the root-level deployment
-  wrapper: `./deploy.sh` (Linux/Mac) or `.\deploy.ps1` (Windows) — pass `down` /
-  `-Down` to stop it. These wrap `testselenium-java/deploy-sut.sh` / `.ps1` and also
-  copy `testselenium-java/.retorch/envfiles/local.env` into `testselenium-java/local.env`
-  the first time, since the upstream deploy script expects it there.
+- All GIISE2EBench demonstrators share one deployment script, `deploy.sh` / `deploy.ps1`, at the repository root:
+  `[up|down|logs|build|images|fetch] [--no-build]` (PowerShell: `-NoBuild`). `up` (default) deploys the same stack CI uses
+  and waits until it answers. Only the "SUT configuration" block of the script differs between demonstrators; keep the rest
+  identical. Deployment details are documented in the umbrella repository
+  (<https://github.com/augustocristian/giise2ebench#deployment-of-the-suts>).
 - `testselenium-java/.retorch/` holds the RETORCH framework configuration
   (test job definitions, environment files, container lifecycle scripts) used to
   schedule and run the suite under RETORCH.
@@ -89,5 +87,5 @@ feature they cover.
 
 Both folders are regenerated from upstream and are gitignored — never hand-edit
 them expecting the changes to persist, and never `git add` them. Re-run
-`setup-sut.sh` / `setup-sut.ps1` to pull the latest upstream state; it deletes
+`deploy.sh fetch` / `deploy.ps1 fetch` to pull the latest upstream state; it deletes
 and replaces both folders each time.

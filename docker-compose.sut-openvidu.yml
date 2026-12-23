@@ -1,4 +1,4 @@
-# Override applied on top of sut/docker-compose.yml (fetched with setup-sut.sh) to run the E2E suites:
+# Override applied on top of sut/docker-compose.yml (fetched with deploy.sh fetch) to run the E2E suites:
 #
 #   docker compose -f sut/docker-compose.yml -f docker-compose.sut-openvidu.yml -p fullteaching up -d
 #

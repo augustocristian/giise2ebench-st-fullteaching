@@ -1,5 +1,5 @@
 ##############################
-## Fetched folders (see setup-sut.sh / setup-sut.ps1)
+## Fetched folders (see deploy.sh / deploy.ps1)
 ##############################
 # These are cloned on demand from
 # https://github.com/giis-uniovi/retorch-st-fullteaching
@@ -72,22 +72,8 @@ playwright-report/
 *~
 
 ##############################
-## Eclipse
+# Build output and temporary files
 ##############################
-.settings/
-.metadata/
-.classpath
-.project
-.factorypath
-.loadpath
-.recommenders/
-.target/
-.tern-project
-.texlipse
-.springBeans
-.cache-main
-.scala_dependencies
-.worksheet
 tmp/
 local.properties
 
@@ -117,3 +103,7 @@ out/
 Thumbs.db
 desktop.ini
 results/
+
+# IDE settings
+.idea/
+.vscode/
