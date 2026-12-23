@@ -140,7 +140,7 @@ jobs:
 
       - name: Run the tests
         working-directory: testselenium-java
-        run: mvn -B test -DSUT_URL=https://localhost:5000 -DTJOB_NAME=local -Dtjob_name=local
+        run: xvfb-run -a mvn -B test -DSUT_URL=https://localhost:5000 -DTJOB_NAME=local -Dtjob_name=local
 
       - name: Test summary
         if: always()
